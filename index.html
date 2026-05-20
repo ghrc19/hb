@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="km">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>រីករាយថ្ងៃកំណើត :)</title>
+    <title>Feliz cumpleaños, Ivett :)</title>
     <link rel="shortcut icon" type="image/png" href="img/favicon.png" />
     <link rel="stylesheet" href="style/style.css" />
   </head>
@@ -12,11 +12,14 @@
   <body>
     <button id="playPauseButton" class="play-pause"></button>
     <div class="startSign">
-      <p class="two">សូមប្រើកាស ដើម្បីស្តាប់ភ្លេងដ៏ពិរោះរណ្ដំំ 🎧🎶😊</p>
-      <p id="startButton" class="two button">ចាប់ផ្តើម</p>
+      <p class="two">Presiona comenzar, preciosa, para ver tu sorpresa</p>
+      <p id="startButton" class="two button">Comenzar</p>
+      <div class="start-photo-frame">
+        <img src="img/ivett.png" alt="" class="start-photo" />
+      </div>
     </div>
 
-    <!-- THE TEXT DISPLAY BASE ON THE wishes.json with the data-node-name -->
+    <!-- El texto se carga desde wishes.json usando el atributo data-node-name -->
 
     <div class="container">
       <div class="one">
@@ -32,7 +35,7 @@
       <div class="four">
         <div class="text-box">
           <p class="hbd-chatbox" data-node-name="textInChatBox"></p>
-          <p class="fake-btn" data-node-name="sendButtonLabel"></p>
+          <p class="fake-btn" data-node-name="sendButtonLabel">Enviar</p>
         </div>
       </div>
       <div class="five">
@@ -53,15 +56,16 @@
         </p>
       </div>
       <div class="six">
-        <img
-          src="img/panda.jpg"
-          alt=""
-          class="panda-dp"
-          data-node-name="imagePath"
-        />
-        <img src="img/hat.svg" alt="" class="hat" />
+        <div class="birthday-photo-frame">
+          <img
+            src="img/foto.jpeg"
+            alt=""
+            class="panda-dp"
+            data-node-name="imagePath"
+          />
+        </div>
         <div class="wish">
-          <h3 class="wish-hbd" data-node-name="wishHeading">🎉🎂🎊</h3>
+          <h3 class="wish-hbd" data-node-name="wishHeading"></h3>
           <h5 data-node-name="wishText"></h5>
         </div>
       </div>

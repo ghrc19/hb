@@ -1,7 +1,7 @@
 {
   "name": "happy-birthday",
   "version": "1.0.0",
-  "description": "to wish someone on their birthday",
+  "description": "felicitacion interactiva de cumpleanos",
   "scripts": {
     "dev": "rspack serve",
     "build": "rspack build",
@@ -14,7 +14,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bunsalcoder/happy-birthday.git"
+    "url": "git+https://github.com/ghrc19/hb.git"
   },
   "keywords": [
     "happy-birthday"
@@ -22,7 +22,7 @@
   "author": "bunsal",
   "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/bunsalcoder/happy-birthday/issues"
+    "url": "https://github.com/ghrc19/hb/issues"
   },
-  "homepage": "https://github.com/bunsalcoder/happy-birthday#readme"
+  "homepage": "https://ghrc19.github.io/hb/"
 }

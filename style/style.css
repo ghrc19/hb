@@ -2,10 +2,42 @@ html {
   box-sizing: border-box;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
 body {
   margin: 0;
-  height: 100vh;
+  min-height: 100vh;
   width: 100vw;
+  overflow: hidden;
+  color: #3a2830;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #fff7f3;
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.24) 0 2px,
+      transparent 2px 18px
+    ),
+    linear-gradient(135deg, #fff7f3 0%, #f8e3eb 36%, #e6f6ee 72%, #fff3c8 100%);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.container,
+.startSign,
+.text-box,
+.wish,
+.nine {
+  font-family: inherit;
 }
 
 canvas {
@@ -15,7 +47,46 @@ canvas {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: -9999;
+  z-index: 0;
+}
+
+.heart-rain {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.falling-heart {
+  position: absolute;
+  top: -8vh;
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  opacity: var(--opacity);
+  background: #e94f7b;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  animation: heart-fall var(--duration) linear var(--delay) infinite;
+}
+
+.falling-heart::before,
+.falling-heart::after {
+  content: "";
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: inherit;
+}
+
+.falling-heart::before {
+  left: -50%;
+}
+
+.falling-heart::after {
+  top: -50%;
 }
 
 .container {
@@ -26,10 +97,11 @@ canvas {
   visibility: hidden;
   position: relative;
   overflow: hidden;
+  z-index: 2;
 }
 
 .container div.six {
-  top: 15vh;
+  top: 7vh;
   z-index: 1;
 }
 
@@ -50,10 +122,11 @@ canvas {
 
 .one {
   font-size: 4.5rem;
+  text-shadow: 0 12px 28px rgba(143, 68, 98, 0.15);
 }
 
 .one > .name {
-  color: #ff69b4
+  color: #e94f7b;
 }
 
 .one > img {
@@ -66,24 +139,38 @@ canvas {
 .two {
   font-size: 1.2rem;
   font-weight: lighter;
+  line-height: 1.5;
 }
 
 .three {
   font-size: 3rem;
+  color: #2e6f63;
+  text-shadow: 0 10px 22px rgba(46, 111, 99, 0.14);
 }
 
 .four .text-box {
   width: 600px;
   margin: 0 auto;
-  border: 3px solid #aaa;
-  border-radius: 5px;
-  padding: 10px;
+  min-height: 150px;
+  border: 1px solid rgba(226, 92, 128, 0.22);
+  border-radius: 8px;
+  padding: 22px 22px 64px;
   position: relative;
+  background:
+    linear-gradient(#fffdfb, #fff8f2) padding-box,
+    linear-gradient(135deg, #ef5c85, #f6c04c, #49a58f) border-box;
+  box-shadow: 0 18px 45px rgba(119, 55, 74, 0.16);
 }
 
 .text-box p {
   margin: 0;
   text-align: left;
+}
+
+.hbd-chatbox {
+  color: #3a2830;
+  font-size: 1.12rem;
+  line-height: 1.65;
 }
 
 .text-box span {
@@ -92,12 +179,20 @@ canvas {
 
 .text-box .fake-btn {
   position: absolute;
-  right: 5px;
-  bottom: 2px;
+  right: 14px;
+  bottom: 14px;
+  min-width: 86px;
+  height: 38px;
   color: #fff;
-  background-color: #03c160;
-  padding: 8px 16px;
+  background: linear-gradient(135deg, #e94f7b, #2f9b86);
+  box-shadow: 0 10px 22px rgba(46, 111, 99, 0.22);
+  padding: 9px 16px;
   border-radius: 8px;
+  font-weight: 700;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .five p {
@@ -111,6 +206,7 @@ canvas {
   padding: 3px 5px;
   border-radius: 3px;
   display: inline-block;
+  box-shadow: 0 10px 25px rgba(33, 161, 237, 0.2);
 }
 
 .five .idea-5 {
@@ -124,7 +220,9 @@ canvas {
 }
 
 .idea-6 span {
-  font-size: 15rem;
+  font-size: 8rem;
+  color: #e94f7b;
+  text-shadow: 0 18px 35px rgba(233, 79, 123, 0.22);
 }
 
 .six {
@@ -137,12 +235,37 @@ canvas {
   height: auto;
 }
 
-.six .hat {
+.birthday-photo-frame {
+  position: relative;
+  display: inline-block;
+  padding: 12px;
+  border-radius: 18px;
+  background:
+    linear-gradient(#fffdf9, #fff6ee) padding-box,
+    linear-gradient(135deg, #e94f7b, #f5bf42, #3aa58d) border-box;
+  border: 2px solid transparent;
+  box-shadow:
+    0 22px 45px rgba(79, 43, 54, 0.22),
+    0 0 0 8px rgba(255, 255, 255, 0.42);
+  transform: rotate(-1deg);
+}
+
+.birthday-photo-frame::after {
+  content: "";
   position: absolute;
-  width: 80px;
-  top: -70px;
-  left: 49%;
-  transform: scale(1.1);
+  inset: 7px;
+  border: 1px solid rgba(233, 79, 123, 0.28);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.panda-dp {
+  display: block;
+  width: min(62vw, 340px);
+  max-height: 42vh;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
 .baloons img {
@@ -229,12 +352,22 @@ canvas {
   font-size: 3em;
   margin: 0;
   text-transform: uppercase;
+  color: #e94f7b;
+  line-height: 1.05;
+  text-shadow: 0 14px 28px rgba(233, 79, 123, 0.2);
+}
+
+.wish-line {
+  display: block;
 }
 
 .wish h5 {
   font-weight: lighter;
-  font-size: 2rem;
-  margin: 10px 0 0;
+  font-size: 1.45rem;
+  line-height: 1.55;
+  max-width: 760px;
+  margin: 14px auto 0;
+  color: #4a333b;
 }
 
 .nine p {
@@ -245,33 +378,11 @@ canvas {
 #replay {
   z-index: 3;
   cursor: pointer;
+  color: #2f7f73;
+  font-weight: 700;
 }
 
-/* Media Queries */
-@media screen and (max-height: 1000px) {
-  .six .hat {
-    left: 49%;
-  }
-}
-
-@media screen and (max-height: 800px) {
-  .six .hat {
-    left: 46%;
-  }
-}
-
-@media screen and (max-height: 700px) {
-  .six .hat {
-    left: 44%;
-  }
-}
-
-@media screen and (max-height: 850px) and (max-width: 450px) {
-  .six .hat {
-    left: 42%;
-  }
-}
-
+/* Ajustes responsivos */
 @media screen and (max-width: 500px) {
   .container {
     width: 90%;
@@ -279,11 +390,13 @@ canvas {
 
   .four .text-box {
     width: 90%;
+    min-height: 190px;
+    padding: 18px 18px 62px;
   }
 
   .text-box .fake-btn {
-    right: 5px;
-    bottom: -48px;
+    right: 12px;
+    bottom: 12px;
   }
 
   .idea-5 span {
@@ -291,12 +404,17 @@ canvas {
   }
 
   .idea-6 span {
-    font-size: 10rem;
+    font-size: 5rem;
   }
 
-  .six .hat {
-    width: 50px;
-    top: -20px;
+  .birthday-photo-frame {
+    padding: 9px;
+    border-radius: 14px;
+  }
+
+  .panda-dp {
+    width: min(78vw, 300px);
+    max-height: 40vh;
   }
 
   .wish-hbd {
@@ -304,7 +422,8 @@ canvas {
   }
 
   .wish h5 {
-    font-size: 1.4rem;
+    font-size: 1.05rem;
+    padding: 0 10px;
   }
 
   .nine p {
@@ -349,18 +468,94 @@ canvas {
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  margin: 20vh 5vw;
+  gap: 14px;
+  min-height: 100vh;
+  margin: 0 5vw;
+  padding: 12vh 0 8vh;
+  position: relative;
+  z-index: 3;
+  color: #3a2830;
+}
+
+@keyframes heart-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(45deg);
+  }
+
+  50% {
+    transform: translate3d(var(--drift), 52vh, 0) rotate(65deg);
+  }
+
+  100% {
+    transform: translate3d(calc(var(--drift) * -0.35), 112vh, 0) rotate(45deg);
+  }
+}
+
+.start-photo-frame {
+  position: relative;
+  display: inline-block;
+  padding: 10px;
+  margin-top: 6px;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  background:
+    linear-gradient(#fffdf9, #fff7f2) padding-box,
+    linear-gradient(135deg, #f05f8d, #f3c04e, #3ba58e) border-box;
+  box-shadow:
+    0 18px 38px rgba(79, 43, 54, 0.2),
+    0 0 0 7px rgba(255, 255, 255, 0.38);
+  transform: rotate(1.4deg);
+}
+
+.start-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(233, 79, 123, 0.28);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.start-photo {
+  display: block;
+  width: min(68vw, 280px);
+  max-height: 40vh;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
 .startSign .button {
   padding: 1rem 1.6rem;
-  border: 1px solid #03c160;
-  border-radius: 5px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: linear-gradient(135deg, #e94f7b, #2f9b86);
+  box-shadow: 0 14px 28px rgba(73, 80, 91, 0.18);
+  font-weight: 700;
 }
 
 .startSign .button:hover {
-  background-color: #03c160;
+  background: linear-gradient(135deg, #d93f6d, #257f70);
   color: #fff;
   padding: 1rem 1.6rem;
   cursor: pointer;
+  transform: translateY(-1px);
+}
+
+@media screen and (max-width: 500px) {
+  .startSign {
+    gap: 12px;
+    padding: 10vh 0 7vh;
+  }
+
+  .start-photo-frame {
+    padding: 8px;
+    border-radius: 14px;
+  }
+
+  .start-photo {
+    width: min(76vw, 245px);
+    max-height: 36vh;
+  }
 }

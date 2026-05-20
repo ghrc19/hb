@@ -1,8 +1,9 @@
 let audioUrl = "";
 let audio = null;
 let isPlaying = false;
+let firstInteractionMusicEnabled = false;
 
-// Import the data to customize and insert them into page
+// Carga los datos personalizados y los inserta en la pagina.
 const fetchData = () => {
   fetch("wishes.json")
     .then((data) => data.json())
@@ -12,29 +13,35 @@ const fetchData = () => {
         if (data[customData] !== "") {
           if (customData === "imagePath") {
             document
-              .querySelector(`[data-node-name*="${customData}"]`)
+              .querySelector(`[data-node-name="${customData}"]`)
               .setAttribute("src", data[customData]);
           } else if (customData === "fonts") {
             data[customData].forEach((font) => {
-              const link = document.createElement("link");
-              link.rel = "stylesheet";
-              link.href = font.path;
-              document.head.appendChild(link);
-              document.body.style.fontFamily = font.name;
+              if (font.path) {
+                const link = document.createElement("link");
+                link.rel = "stylesheet";
+                link.href = font.path;
+                document.head.appendChild(link);
+              }
             });
           } else if (customData === "music") {
             audioUrl = data[customData];
             audio = new Audio(audioUrl);
             audio.preload = "auto";
+            startMusic();
+            enableMusicOnFirstInteraction();
           } else {
-            document.querySelector(
-              `[data-node-name*="${customData}"]`
-            ).innerText = data[customData];
+            const target = document.querySelector(
+              `[data-node-name="${customData}"]`
+            );
+
+            if (target) {
+              target.innerText = data[customData];
+            }
           }
         }
 
-        // Check if the iteration is over
-        // Run amimation if so
+        // Cuando termina la carga de datos, prepara el boton de inicio.
         if (dataArr.length === dataArr.indexOf(customData) + 1) {
           document
             .querySelector("#startButton")
@@ -48,19 +55,18 @@ const fetchData = () => {
     });
 };
 
-// Animation Timeline
+// Linea de tiempo de la animacion.
 const animationTimeline = () => {
-  // Spit chars that needs to be animated individually
+  // Divide los textos en letras para poder animarlas una por una.
   const textBoxChars = document.getElementsByClassName("hbd-chatbox")[0];
   const hbd = document.getElementsByClassName("wish-hbd")[0];
 
-  textBoxChars.innerHTML = `<span>${textBoxChars.innerHTML
-    .split("")
-    .join("</span><span>")}</span`;
+  textBoxChars.innerHTML = splitTextIntoSpans(textBoxChars.innerText);
 
-  hbd.innerHTML = `<span>${hbd.innerHTML
-    .split("")
-    .join("</span><span>")}</span`;
+  hbd.innerHTML = hbd.innerText
+    .split("\n")
+    .map((line) => `<div class="wish-line">${splitTextIntoSpans(line)}</div>`)
+    .join("");
 
   const ideaTextTrans = {
     opacity: 0,
@@ -231,8 +237,8 @@ const animationTimeline = () => {
       },
       0.2
     )
-    .from(
-      ".panda-dp",
+    .fromTo(
+      ".birthday-photo-frame",
       0.5,
       {
         scale: 3.5,
@@ -241,14 +247,15 @@ const animationTimeline = () => {
         y: -25,
         rotationZ: -45,
       },
+      {
+        scale: 1,
+        opacity: 1,
+        x: 0,
+        y: 0,
+        rotationZ: -1,
+      },
       "-=2"
     )
-    .from(".hat", 0.5, {
-      x: -100,
-      y: 350,
-      rotation: -180,
-      opacity: 0,
-    })
     .staggerFrom(
       ".wish-hbd span",
       0.7,
@@ -318,21 +325,22 @@ const animationTimeline = () => {
   // tl.seek("currentStep");
   // tl.timeScale(2);
 
-  // Restart Animation on click
+  // Reinicia la animacion al hacer clic.
   const replayBtn = document.getElementById("replay");
   replayBtn.addEventListener("click", () => {
     tl.restart();
   });
 };
 
-// Run fetch and animation in sequence
+// Ejecuta la carga de datos y luego deja lista la animacion.
 fetchData();
+createHeartRain();
 
 const playPauseButton = document.getElementById("playPauseButton");
 
 document.getElementById("startButton").addEventListener("click", () => {
   if (audio) {
-    togglePlay(true);
+    startMusic();
   }
 });
 
@@ -345,7 +353,63 @@ playPauseButton.addEventListener("click", () => {
 function togglePlay(play) {
   if (!audio) return;
 
+  if (!play) {
+    audio.pause();
+    setPlayingState(false);
+    return;
+  }
+
+  startMusic();
+}
+
+function startMusic() {
+  if (!audio) return;
+
+  const playPromise = audio.play();
+
+  if (playPromise && typeof playPromise.then === "function") {
+    playPromise
+      .then(() => setPlayingState(true))
+      .catch(() => setPlayingState(false));
+  } else {
+    setPlayingState(true);
+  }
+}
+
+function enableMusicOnFirstInteraction() {
+  if (firstInteractionMusicEnabled) return;
+
+  firstInteractionMusicEnabled = true;
+  document.addEventListener("pointerdown", startMusic, { once: true });
+  document.addEventListener("keydown", startMusic, { once: true });
+}
+
+function setPlayingState(play) {
   isPlaying = play;
-  play ? audio.play() : audio.pause();
   playPauseButton.classList.toggle("playing", play);
+}
+
+function splitTextIntoSpans(text) {
+  return `<span>${text.split("").join("</span><span>")}</span>`;
+}
+
+function createHeartRain() {
+  const heartRain = document.createElement("div");
+  heartRain.className = "heart-rain";
+
+  for (let i = 0; i < 22; i++) {
+    const heart = document.createElement("span");
+    const size = 8 + Math.random() * 12;
+
+    heart.className = "falling-heart";
+    heart.style.setProperty("--left", `${Math.random() * 100}%`);
+    heart.style.setProperty("--size", `${size}px`);
+    heart.style.setProperty("--duration", `${10 + Math.random() * 10}s`);
+    heart.style.setProperty("--delay", `${Math.random() * -18}s`);
+    heart.style.setProperty("--drift", `${Math.random() * 90 - 45}px`);
+    heart.style.setProperty("--opacity", `${0.18 + Math.random() * 0.18}`);
+    heartRain.appendChild(heart);
+  }
+
+  document.body.appendChild(heartRain);
 }

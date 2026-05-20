@@ -1,51 +1,56 @@
-# Happy Birthday 🎂🎉
+# Feliz cumpleaños
 
-Welcome to the **Happy Birthday** project! This is a fun and interactive web-based birthday greeting built with **HTML, CSS, and JavaScript**, featuring animations powered by **GSAP** and bundled using **Rspack**. The project also includes background music to enhance the celebration experience. 🎶
+Proyecto web interactivo para enviar una felicitación de cumpleaños. Está hecho con **HTML, CSS y JavaScript**, usa animaciones con **GSAP** y se empaqueta con **Rspack**.
 
-## ✨ Features
-- 🎊 **Beautiful Birthday Animation** using **GSAP**
-- 🎶 **Background Music** to set the mood
-- 🎨 **Customizable Design** (Feel free to personalize it!)
-- 🚀 **Optimized with Rspack** for fast performance
+## Funciones
 
-## 🚀 Installation & Usage
+- Animación de cumpleaños con globos, mensajes y efectos visuales.
+- Música de fondo.
+- Mensajes personalizables desde `wishes.json`.
+- Imagen principal personalizable.
+- Efecto de fuegos artificiales al hacer clic.
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/bunsalcoder/happy-birthday.git
-   cd happy-birthday
-   ```
+## Instalación y uso
 
-2. **Install dependencies**
+1. Instala las dependencias:
+
    ```bash
    npm install
    ```
 
-3. **Run the project locally**
+2. Ejecuta el proyecto en modo desarrollo:
+
    ```bash
    npm run dev
    ```
 
-4. **Build for production**
+3. Genera una versión de producción:
+
    ```bash
    npm run build
    ```
 
-## 🎨 Customization
-- Customize the wishes in the `wishes.json` as well as the image.
-- The image might be offset, so it's recommended to crop images to the same size as the original for best viewing effect.
-- Change the font family inside the `fonts/` folder or using google fonts.
-- Change the background music by replacing the `music.mp3` file in the `music/` folder.
-- Modify animation effects in the `main.js` and `firework.js` file.
-- Customize styles in `styles.css` to fit your theme.
+## Cómo personalizarlo
 
-## 🙏 Special Thanks
-- [Happy Birthday](https://github.com/faahim/happy-birthday)  
-- This project is inspired by those who have shared similar **Happy Birthday** projects before. Thank you for the inspiration! 💖
+- Cambia los mensajes en `wishes.json`.
+- Cambia la imagen modificando el valor de `imagePath` en `wishes.json`.
+- Reemplaza `music/music.mp3` si quieres usar otra canción.
+- Ajusta colores y tamaños en `style/style.css`.
+- Modifica la animación principal en `script/main.js`.
+- Modifica los fuegos artificiales en `script/firework.js`.
 
-## 📜 License
-This project is licensed under the **Apache-2.0 License**. See the [LICENSE](LICENSE) file for more details.
+## Archivos importantes
 
----
-Enjoy and make someone’s birthday special! 🎂🎁🎊
+- `index.html`: estructura de la página.
+- `wishes.json`: textos, imagen, música y fuente.
+- `style/style.css`: estilos visuales.
+- `script/main.js`: carga de datos y secuencia de animación.
+- `script/firework.js`: efecto de fuegos artificiales.
 
+## Créditos
+
+Este proyecto está basado en ideas de proyectos web de felicitación de cumpleaños compartidos por la comunidad.
+
+## Licencia
+
+Este proyecto usa la licencia **Apache-2.0**. Revisa el archivo [LICENSE](LICENSE) para más detalles.
